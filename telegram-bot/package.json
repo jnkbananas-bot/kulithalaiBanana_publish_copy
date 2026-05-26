@@ -1,0 +1,25 @@
+{
+  "name": "telegram-order-bot",
+  "version": "1.0.0",
+  "description": "Telegram bot for Kulithalai Bananas order management",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js",
+    "test": "node test-order.js"
+  },
+  "keywords": [
+    "telegram",
+    "bot",
+    "orders",
+    "notifications"
+  ],
+  "author": "Kulithalai Bananas",
+  "license": "ISC",
+  "dependencies": {
+    "node-telegram-bot-api": "^0.63.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  }
+}

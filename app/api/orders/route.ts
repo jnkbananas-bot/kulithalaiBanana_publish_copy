@@ -12,14 +12,11 @@ export async function GET() {
       .limit(50)
 
     if (error) {
-      console.error('[v0] Error fetching orders:', error)
       throw error
     }
 
-    console.log('[v0] Fetched', orders?.length || 0, 'orders')
     return NextResponse.json(orders || [])
   } catch (error) {
-    console.error('[v0] Orders GET API error:', error)
     return NextResponse.json(
       { error: 'Failed to fetch orders', details: String(error) },
       { status: 500 }
@@ -31,12 +28,6 @@ export async function POST(request: Request) {
   try {
     const supabase = await createClient()
     const body = await request.json()
-
-    console.log('[v0] Creating order with data:', {
-      customer_name: body.customer_name,
-      phone_number: body.phone_number,
-      items_count: Array.isArray(body.items) ? body.items.length : 0,
-    })
 
     // Validate required fields
     if (!body.customer_name || !body.phone_number || !body.delivery_address) {
@@ -53,80 +44,79 @@ export async function POST(request: Request) {
       .single()
 
     if (error) {
-      console.error('[v0] Error creating order:', error)
       throw error
     }
 
-    console.log('[v0] Order created successfully:', order.id)
-
-    // Send Email notification to admin via EmailJS
+    // Send Email notification to admin
     try {
-      const serviceId = process.env.EMAILJS_SERVICE_ID || 'service_8rok78c'
-      const templateId = process.env.EMAILJS_TEMPLATE_ID || 'template_gffpd7e'
-      const publicKey = process.env.EMAILJS_PUBLIC_KEY || 'GlNyCWQekI5jYXDKw'
-      const privateKey = process.env.EMAILJS_PRIVATE_KEY || 'yNExYhPF4mK9VkAZxZLgj' // Added for server-side access
+      const emailjsServiceId = process.env.EMAILJS_SERVICE_ID
+      const emailjsTemplateId = process.env.EMAILJS_TEMPLATE_ID
+      const emailjsPublicKey = process.env.EMAILJS_PUBLIC_KEY
+      const emailjsPrivateKey = process.env.EMAILJS_PRIVATE_KEY
+      const adminEmail = process.env.ADMIN_EMAIL || 'jnkbananas@gmail.com'
 
-      // Format items for EmailJS template
-      // 1. Array format for templates using loops
-      const formattedOrders = body.items.map((item: any) => ({
-        name: item.name || 'Product',
-        price: (item.price || 0).toFixed(2),
-        quantity: item.quantity || 1,
-        units: item.quantity || 1,
-        unit: item.unit || 'piece'
-      }))
+      if (emailjsServiceId && emailjsTemplateId && emailjsPublicKey) {
+        const formattedOrders = body.items.map((item: any) => ({
+          name: item.name || 'Product',
+          price: (item.price || 0).toFixed(2),
+          quantity: item.quantity || 1,
+          units: item.quantity || 1,
+          unit: item.unit || 'piece'
+        }))
 
-      // 2. String format for extra reliability (Checklist #10)
-      const itemsText = body.items.map((item: any) =>
-        `- ${item.name} (x${item.quantity}): ₹${(item.price * item.quantity).toFixed(2)}`
-      ).join('\n')
-
-      const emailResponse = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          service_id: serviceId,
-          template_id: templateId,
-          user_id: publicKey,
-          accessToken: privateKey,
-          template_params: {
-            email: process.env.ADMIN_EMAIL || 'jothiswarankrishnamurthy@gmail.com',
-            order_id: order.id.slice(0, 8),
-            customer_name: body.customer_name,
-            // Try different variations of contact/phone to match template
-            contact: body.phone_number,
-            phone_number: body.phone_number,
-            phone: body.phone_number,
-            // Try different variations of address to match template
-            address: body.delivery_address,
-            delivery_address: body.delivery_address,
-            // Try different variations of payment/status
-            payment_method: body.payment_method,
-            order_status: body.order_status || 'pending',
-            // Try different variations of items/orders
-            orders: formattedOrders,
-            items: formattedOrders,
-            items_text: itemsText,
-            // Try different variations of total
-            total: (body.total_price || 0).toFixed(2),
-            total_price: (body.total_price || 0).toFixed(2),
-            total_amount: (body.total_price || 0).toFixed(2)
-          }
-        }),
-      })
-
-      if (!emailResponse.ok) {
-        const errText = await emailResponse.text()
-        console.error('[v0] EmailJS send failed:', errText)
-      } else {
-        console.log('[v0] EmailJS notification sent successfully.')
+        const itemsText = body.items.map((item: any) =>
+          `- ${item.name} (x${item.quantity}): ₹${(item.price * item.quantity).toFixed(2)}`
+        ).join('\n')
+        
+        await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            service_id: emailjsServiceId,
+            template_id: emailjsTemplateId,
+            user_id: emailjsPublicKey,
+            accessToken: emailjsPrivateKey,
+            template_params: {
+              email: adminEmail,
+              order_id: order.id.slice(0, 8),
+              customer_name: body.customer_name,
+              contact: body.phone_number,
+              phone_number: body.phone_number,
+              phone: body.phone_number,
+              address: body.delivery_address,
+              delivery_address: body.delivery_address,
+              payment_method: body.payment_method,
+              order_status: body.order_status || 'pending',
+              orders: formattedOrders,
+              items: formattedOrders,
+              items_text: itemsText,
+              total: (body.total_price || 0).toFixed(2),
+              total_price: (body.total_price || 0).toFixed(2),
+              total_amount: (body.total_price || 0).toFixed(2)
+            }
+          }),
+        })
       }
-
     } catch (emailError) {
-      console.error('[v0] EmailJS send failed (non-blocking):', emailError)
-      // Continue - don't fail the order if Email fails
+      console.error('Email error:', emailError)
+    }
+
+    // Send Telegram notification
+    try {
+      const botToken = process.env.TELEGRAM_BOT_TOKEN
+      const chatId = process.env.TELEGRAM_ADMIN_CHAT_ID
+      if (botToken && chatId) {
+        const messageText = formatTelegramMessage(body)
+        await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: chatId, text: messageText })
+        })
+      }
+    } catch (tgError) {
+      console.error('Telegram error:', tgError)
     }
 
     return NextResponse.json(
@@ -138,7 +128,6 @@ export async function POST(request: Request) {
       { status: 201 }
     )
   } catch (error) {
-    console.error('[v0] Orders POST API error:', error)
     return NextResponse.json(
       {
         success: false,
@@ -148,4 +137,17 @@ export async function POST(request: Request) {
       { status: 500 }
     )
   }
+}
+
+function formatTelegramMessage(body: any) {
+  const name = body.customer_name
+  const phone = body.phone_number
+  const address = body.delivery_address
+  const method = body.payment_method === 'cash_on_delivery' ? 'Cash on Delivery' : 'Online Payment'
+  const status = body.order_status || 'Pending'
+  const total = (body.total_price || 0).toFixed(2)
+  const itemsText = body.items.map((item: any) =>
+    `• ${item.name} x ${item.quantity} (${item.unit}) - ₹${(item.price * item.quantity).toFixed(2)}`
+  ).join('\n')
+  return `🛒 New Order Received\nCustomer: ${name}\nPhone: ${phone}\nAddress: ${address}\nPayment: ${method}\nStatus: ${status}\nItems:\n${itemsText}\nTotal: ₹${total}`
 }

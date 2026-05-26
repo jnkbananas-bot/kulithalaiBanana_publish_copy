@@ -56,7 +56,7 @@ export default function AdminLogin() {
           <div className="text-center mb-8">
             <div className="flex justify-center mb-4">
               <Image
-                src="/logo.jpg"
+                src="/logo.png"
                 alt="Kulithalai Bananas"
                 width={80}
                 height={80}

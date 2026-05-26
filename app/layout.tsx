@@ -14,10 +14,10 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       {
-        url: '/logo.jpg',
+        url: '/logo.png',
       },
     ],
-    apple: '/logo.jpg',
+    apple: '/logo.png',
   },
 }
 

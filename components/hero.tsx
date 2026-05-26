@@ -16,11 +16,25 @@ export function Hero() {
   }
 
   return (
-    <section id="about" className="relative min-h-[90vh] flex items-center justify-center overflow-hidden bg-gradient-to-b from-secondary/20 to-background pt-10 pb-20">
-      {/* Background decoration */}
-      <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute -right-20 -top-20 w-80 h-80 bg-secondary/10 rounded-full blur-3xl" />
-        <div className="absolute -left-32 bottom-0 w-96 h-96 bg-primary/5 rounded-full blur-3xl" />
+    <section id="about" className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-10 pb-20">
+      {/* Hero Background Image */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src="/banana-farm-bg.jpg"
+          alt="Banana Farm"
+          fill
+          priority
+          className="object-cover object-[70%_center] lg:object-center transition-transform duration-700 scale-105"
+        />
+
+        {/* Soft cinematic overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#f7f2e7]/95 via-[#f7f2e7]/70 to-[#f7f2e7]/95 lg:bg-gradient-to-r lg:from-[#f7f2e7]/95 lg:via-[#f7f2e7]/60 lg:to-transparent" />
+
+        {/* Warm sunlight glow */}
+        <div className="absolute top-0 right-0 w-[300px] sm:w-[700px] h-[300px] sm:h-[700px] bg-yellow-100/20 rounded-full blur-3xl opacity-50" />
+
+        {/* Bottom fade for smooth section blend */}
+        <div className="absolute bottom-0 left-0 w-full h-40 bg-gradient-to-t from-background to-transparent" />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -33,7 +47,7 @@ export function Hero() {
                 <span className="text-secondary"> Delivered Daily</span>
               </h1>
               <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                Premium quality bananas sourced fresh from local farms. Order by piece, dozen, or kilogram with flexible pricing options.
+                Quality is our legacy. After 25 years in the business, we know exactly what it takes to grow a banana that stands out from the rest.
               </p>
             </div>
 
@@ -71,17 +85,17 @@ export function Hero() {
             </div>
           </div>
 
-          {/* Right image */}
-          <div className="relative h-[400px] sm:h-[500px] lg:h-[600px] flex items-center justify-center">
-            <div className="relative w-full h-full max-w-lg">
+          {/* Right image - Now visible on mobile */}
+          <div className="flex relative h-[280px] sm:h-[400px] lg:h-[600px] items-center justify-center order-first lg:order-last mb-8 lg:mb-0">
+            <div className="relative w-full h-full max-w-[240px] sm:max-w-md lg:max-w-lg">
               {/* Floating background shapes */}
-              <div className="absolute inset-0 bg-gradient-to-br from-secondary/30 to-primary/10 rounded-3xl blur-2xl" />
+              <div className="absolute inset-0 bg-gradient-to-br from-secondary/40 to-primary/20 rounded-full blur-3xl" />
               
               <Image
-                src="/logo.jpg"
+                src="/logo.png"
                 alt="Fresh Bananas"
                 fill
-                className="object-contain object-center drop-shadow-2xl"
+                className="object-contain object-center drop-shadow-2xl animate-float"
                 priority
               />
             </div>

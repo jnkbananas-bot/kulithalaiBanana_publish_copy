@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import { Card } from '@/components/ui/card'
+import Image from 'next/image'
 import { useCart } from '@/lib/cart-context'
 import { Truck, CreditCard, AlertCircle, Plus, Minus, Trash2 } from 'lucide-react'
 
@@ -114,12 +115,24 @@ export function CheckoutForm() {
   // If cart is empty
   if (items.length === 0) {
     return (
-      <section id="checkout" className="py-16 px-4 bg-muted/20">
-        <div className="max-w-4xl mx-auto">
-          <Card className="p-8 text-center">
-            <AlertCircle className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
-            <p className="text-lg text-muted-foreground mb-4">Your cart is empty</p>
-            <p className="text-sm text-muted-foreground">Add some bananas to get started!</p>
+      <section id="checkout" className="relative py-24 px-4 bg-background min-h-[60vh] flex items-center">
+        <div className="relative z-10 max-w-lg mx-auto w-full">
+          <Card className="p-12 text-center glass-morphism border-border/50 shadow-xl rounded-3xl">
+            <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <AlertCircle className="w-10 h-10 text-primary" />
+            </div>
+            <h3 className="text-2xl font-bold text-foreground mb-2">Your cart is empty</h3>
+            <p className="text-muted-foreground mb-8">Add some fresh bananas to your cart to proceed with checkout.</p>
+            <Button 
+              asChild 
+              className="bg-primary hover:bg-primary/90 text-white rounded-full px-8"
+              onClick={() => {
+                const element = document.getElementById('products')
+                if (element) element.scrollIntoView({ behavior: 'smooth' })
+              }}
+            >
+              <a href="#products">Browse Products</a>
+            </Button>
           </Card>
         </div>
       </section>
@@ -127,14 +140,19 @@ export function CheckoutForm() {
   }
 
   return (
-    <section id="checkout" className="py-16 px-4 bg-muted/20">
-      <div className="max-w-4xl mx-auto">
-        <h2 className="text-3xl font-bold text-foreground mb-8 text-center">Complete Your Order</h2>
+    <section id="checkout" className="relative py-24 px-4 bg-background overflow-hidden">
+
+      <div className="relative z-10 max-w-5xl mx-auto">
+        <div className="mb-12 text-center space-y-4">
+          <h2 className="text-4xl font-bold text-foreground">Complete Your Order</h2>
+          <div className="w-16 h-1 bg-secondary mx-auto rounded-full" />
+          <p className="text-muted-foreground">Secure checkout for your fresh banana delivery</p>
+        </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           {/* Form Section */}
           <div className="lg:col-span-2">
-            <Card className="p-6">
+            <Card className="p-8 glass-morphism border-border/50 shadow-sm rounded-2xl">
               <form onSubmit={handleSubmit} className="space-y-6">
                 {/* Customer Information */}
                 <div>
@@ -275,7 +293,7 @@ export function CheckoutForm() {
 
           {/* Order Summary */}
           <div className="lg:col-span-1">
-            <Card className="p-6 sticky top-4">
+            <Card className="p-6 sticky top-24 glass-morphism border-primary/20 shadow-lg rounded-2xl">
               <h3 className="text-xl font-semibold text-foreground mb-6">Order Summary</h3>
 
               <div className="space-y-4 mb-6 max-h-96 overflow-y-auto">
