@@ -16,7 +16,7 @@ export function Hero() {
   }
 
   return (
-    <section id="about" className="relative min-h-[90vh] flex items-center justify-center overflow-hidden pt-10 pb-20">
+    <section id="about" className="relative min-h-[75vh] flex items-center justify-center overflow-hidden py-12 sm:py-20">
       {/* Hero Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -42,7 +42,7 @@ export function Hero() {
           {/* Left content */}
           <div className="space-y-8">
             <div className="space-y-4">
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold text-primary leading-tight text-balance">
+              <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-primary leading-tight text-balance">
                 Fresh Bananas,
                 <span className="text-secondary"> Delivered Daily</span>
               </h1>

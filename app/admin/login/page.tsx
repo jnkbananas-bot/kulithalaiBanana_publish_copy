@@ -80,7 +80,6 @@ export default function AdminLogin() {
                 required
                 className="border-border bg-white"
               />
-              <p className="text-xs text-muted-foreground mt-1">Demo: admin@kulithalaibananas.com</p>
             </div>
 
             <div>
@@ -95,7 +94,6 @@ export default function AdminLogin() {
                 required
                 className="border-border bg-white"
               />
-              <p className="text-xs text-muted-foreground mt-1">Demo: admin123</p>
             </div>
 
             {error && (
@@ -114,11 +112,9 @@ export default function AdminLogin() {
             </Button>
           </form>
 
-          <div className="mt-6 p-4 bg-primary/5 rounded-lg">
+          <div className="mt-6 text-center">
             <p className="text-xs text-muted-foreground">
-              <strong>Demo Credentials:</strong><br/>
-              Email: admin@kulithalaibananas.com<br/>
-              Password: admin123
+              Secure Admin Portal
             </p>
           </div>
         </Card>

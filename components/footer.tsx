@@ -1,7 +1,8 @@
 'use client'
 
 import Image from 'next/image'
-import { Phone, Mail, MapPin } from 'lucide-react'
+import Link from 'next/link'
+import { Phone, Mail, MapPin, CreditCard, MessageCircle } from 'lucide-react'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
@@ -20,7 +21,7 @@ export function Footer() {
       {/* Decorative leaf shapes in footer background */}
       <div className="absolute top-0 right-0 w-64 h-64 opacity-5 pointer-events-none translate-x-1/2 -translate-y-1/2 rotate-12 bg-white rounded-full blur-3xl" />
       
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 relative z-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           {/* Company Info */}
           <div className="space-y-4">
@@ -78,9 +79,9 @@ export function Footer() {
             <h4 className="font-semibold mb-4">Support</h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href="#faq" className="opacity-80 hover:opacity-100 transition-opacity">
+                <Link href="/faq" className="opacity-80 hover:opacity-100 transition-opacity">
                   FAQ
-                </a>
+                </Link>
               </li>
               <li>
                 <a
@@ -92,9 +93,9 @@ export function Footer() {
                 </a>
               </li>
               <li>
-                <a href="#shipping" className="opacity-80 hover:opacity-100 transition-opacity">
+                <Link href="/shipping-info" className="opacity-80 hover:opacity-100 transition-opacity">
                   Shipping Info
-                </a>
+                </Link>
               </li>
             </ul>
           </div>
@@ -103,21 +104,28 @@ export function Footer() {
           <div>
             <h4 className="font-semibold mb-4">Get in Touch</h4>
             <ul className="space-y-3 text-sm">
-              <li className="flex items-center gap-2">
-                <Phone className="w-4 h-4 flex-shrink-0" />
+              <li className="flex items-start gap-2">
+                <Phone className="w-4 h-4 flex-shrink-0 mt-0.5" />
                 <div className="opacity-80">
-                  <div><a href="tel:+917305867242" className="hover:opacity-100 transition-opacity">+91 73058 67242</a></div>
+                  <div className="text-xs font-medium mb-1">Call Us:</div>
                   <div><a href="tel:+918098618407" className="hover:opacity-100 transition-opacity">+91 80986 18407</a></div>
-                  <div><a href="tel:+919095242292" className="hover:opacity-100 transition-opacity">+91 90952 42292</a></div>
+                  <div><a href="tel:+917603826517" className="hover:opacity-100 transition-opacity">+91 76038 26517</a></div>
                 </div>
               </li>
-              <li className="flex items-center gap-2">
-                <svg className="w-4 h-4 flex-shrink-0 fill-current" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M12 0c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm0 2c5.514 0 10 4.486 10 10s-4.486 10-10 10-10-4.486-10-10 4.486-10 10-10zm3.5 6c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5 1.5-.672 1.5-1.5-.672-1.5-1.5-1.5zm-7 0c-.828 0-1.5.672-1.5 1.5s.672 1.5 1.5 1.5 1.5-.672 1.5-1.5-.672-1.5-1.5-1.5zm3.5 6.5c2.33 0 4.31-1.46 5.35-3.5h-10.7c1.04 2.04 3.02 3.5 5.35 3.5z" />
-                </svg>
+              <li className="flex items-start gap-2">
+                <MessageCircle className="w-4 h-4 flex-shrink-0 mt-0.5" />
                 <div className="opacity-80">
-                  <div className="text-xs font-medium">Chat on Telegram:</div>
-                  <div><a href="https://t.me/your_bot_username" target="_blank" rel="noopener noreferrer" className="hover:opacity-100 transition-opacity">@KulithalaBananasBot</a></div>
+                  <div className="text-xs font-medium mb-1">WhatsApp:</div>
+                  <div><a href="https://wa.me/918098618407" target="_blank" rel="noopener noreferrer" className="hover:opacity-100 transition-opacity">+91 80986 18407</a></div>
+                  <div><a href="https://wa.me/917603826517" target="_blank" rel="noopener noreferrer" className="hover:opacity-100 transition-opacity">+91 76038 26517</a></div>
+                </div>
+              </li>
+              <li className="flex items-start gap-2">
+                <CreditCard className="w-4 h-4 flex-shrink-0 mt-0.5" />
+                <div className="opacity-80">
+                  <div className="text-xs font-medium mb-1">GPay / PhonePe:</div>
+                  <div className="font-mono text-xs mt-1 text-primary-foreground/90">73058 67242</div>
+                  <div className="font-mono text-xs text-primary-foreground/90">80986 18407</div>
                 </div>
               </li>
               <li className="flex items-center gap-2">
@@ -145,13 +153,10 @@ export function Footer() {
             <p className="text-sm opacity-80">
               © {currentYear} Kulithalai Bananas. All rights reserved.
             </p>
-            <div className="flex gap-6">
-              <a href="#privacy" className="text-sm opacity-80 hover:opacity-100 transition-opacity">
+            <div className="flex gap-6 mt-4 sm:mt-0">
+              <Link href="/privacy-policy" className="text-sm opacity-80 hover:opacity-100 transition-opacity">
                 Privacy Policy
-              </a>
-              <a href="#terms" className="text-sm opacity-80 hover:opacity-100 transition-opacity">
-                Terms of Service
-              </a>
+              </Link>
             </div>
           </div>
         </div>

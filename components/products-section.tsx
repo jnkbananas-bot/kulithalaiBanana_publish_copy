@@ -35,13 +35,16 @@ export function ProductsSection() {
       try {
         const response = await fetch('/api/products')
         const data = await response.json()
-        setProducts(data)
-        console.log('[v0] Loaded', data.length, 'products')
+        
+        // Ensure data is an array
+        const productsArray = Array.isArray(data) ? data : []
+        setProducts(productsArray)
+        console.log('[v0] Loaded', productsArray.length, 'products')
 
         // Initialize quantities and units
         const initialQuantities: Record<string, number> = {}
         const initialUnits: Record<string, PricingUnit> = {}
-        data.forEach((product: Product) => {
+        productsArray.forEach((product: Product) => {
           initialQuantities[product.id] = 1
           initialUnits[product.id] = 'piece'
         })
@@ -49,6 +52,7 @@ export function ProductsSection() {
         setSelectedUnits(initialUnits)
       } catch (error) {
         console.error('[v0] Error fetching products:', error)
+        setProducts([])
       } finally {
         setLoading(false)
       }
@@ -148,11 +152,11 @@ export function ProductsSection() {
   }
 
   return (
-    <section id="products" className="relative py-24 px-4 bg-background overflow-hidden">
+    <section id="products" className="relative py-12 sm:py-24 px-4 bg-background overflow-hidden">
 
       <div className="relative z-10 max-w-7xl mx-auto">
         {/* Section Header */}
-        <div className="mb-16 text-center space-y-4">
+        <div className="mb-10 sm:mb-16 text-center space-y-4">
           <div className="inline-block px-4 py-1.5 bg-primary/10 text-primary text-sm font-bold rounded-full mb-2">
             FRESH FROM THE FARM
           </div>
@@ -174,7 +178,7 @@ export function ProductsSection() {
             return (
               <Card
                 key={product.id}
-                className="group overflow-hidden border-border/50 hover:border-primary/30 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col glass-morphism rounded-2xl"
+                className="group overflow-hidden border-border/50 hover:border-primary/30 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col glass-morphism rounded-2xl h-full"
               >
                 {/* Product Image */}
                 <div className="relative w-full h-48 bg-muted/20 overflow-hidden flex items-center justify-center">
